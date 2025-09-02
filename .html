@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Tavşan ve Havuç Oyunu</title>
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-color: #ccf2ff;
+    font-family: Arial, sans-serif;
+  }
+
+  #gameArea {
+    position: relative;
+    width: 600px;
+    height: 300px;
+    border: 2px solid #333;
+    background-color: #e6ffe6;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  #rabbit {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    font-size: 50px;
+    transition: left 0.5s;
+  }
+
+  #carrot {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    font-size: 50px;
+  }
+
+  #gameButton {
+    padding: 15px 30px;
+    font-size: 20px;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    background-color: #ffcc00;
+    transition: transform 0.2s;
+  }
+  #gameButton:hover {
+    transform: scale(1.1);
+  }
+
+  #message {
+    font-size: 32px;
+    color: green;
+    margin-top: 20px;
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<h1>Tavşan ve Havuç</h1>
+<div id="gameArea">
+  <div id="rabbit">🐰</div>
+  <div id="carrot">🥕</div>
+</div>
+<button id="gameButton">Tıklayın Tavşan Havuça Gitsin!</button>
+<div id="message">İYİ Kİ VARSIN 🥳</div>
+
+<script>
+  const rabbit = document.getElementById("rabbit");
+  const carrot = document.getElementById("carrot");
+  const button = document.getElementById("gameButton");
+  const message = document.getElementById("message");
+
+  let rabbitPos = 20; // tavşanın başlangıç konumu
+  const step = 50; // her tıklamada tavşanın ilerleyeceği mesafe
+
+  button.addEventListener("click", () => {
+    const carrotPos = carrot.offsetLeft;
+    rabbitPos += step;
+    if (rabbitPos + rabbit.offsetWidth >= carrotPos) {
+      rabbitPos = carrotPos - rabbit.offsetWidth + 10; // tam olarak havuca hizalama
+      rabbit.style.left = rabbitPos + "px";
+      message.style.display = "block";
+      button.disabled = true; // artık butona basılamaz
+    } else {
+      rabbit.style.left = rabbitPos + "px";
+    }
+  });
+</script>
+
+</body>
+</html>
